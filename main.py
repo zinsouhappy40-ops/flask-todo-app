@@ -19,13 +19,13 @@ def create_app():
     
 
     login_manager.init_app(app)
-    login_manager.login_view == "authentification.index"
+    login_manager.login_view = "auth.index"
     # on connecte les extensions dont nous avons besoin à l'app
     db.init_app(app)
     migrate.init_app(app, db)
     csrf.init_app(app)
     #talisman.init_app(app)
-    #login_manager.init_app(app)
+    login_manager.init_app(app)
     #limiter.init_app(app)
     bcrypt.init_app(app)
     

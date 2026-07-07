@@ -100,12 +100,13 @@ def auth_register():
             
             user = User.query.filter_by(email = email).first()
             if user:
-                return "Utilisateur existant"
+                message = "Cet email est déjà utilisé"
+                return render_template('register.html', form=form, message=message)
             hashed_password = bcrypt.generate_password_hash(password).decode("utf-8")
             new_user = User(username = username, email = email, password = hashed_password)
             db.session.add(new_user)
             db.session.commit()
-            return "Vous êtes enregistré"
+            return redirect(url_for("auth.index"))
         return render_template('register.html', form=form)
     return render_template("register.html", form = form)
 
