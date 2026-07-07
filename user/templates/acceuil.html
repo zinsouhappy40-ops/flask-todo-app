@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 space-y-6 flex justify-center items-center flex-col">
+            <h1 class="text-2xl md:text-4xl text-center">Bienvenue <span class="text-green-500">{{current_user.username}}</span></h1>
+            <a href="{{url_for('tache.list_tasks')}}" class="text-white text-xl text-center w-full bg-blue-400 hover:bg-blue-500 px-6 py-2 hover:shadow rounded rounded-lg transition duration-300 transform ease-out hover:-translate-y-1">
+                Let's go
+            </a>
+        </div>
+    </div>
+{% endblock %}
