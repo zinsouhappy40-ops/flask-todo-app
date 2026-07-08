@@ -44,9 +44,10 @@ def list_tasks():
 @task_bp.route("/edit/<int:id>", methods = ["GET", "POST"])
 @login_required
 def edit_tasks(id):
+    task = Task.query.get_or_404(id)
     form = TaskForm()
     if request.method == "GET":
-        task = Task.query.get_or_404(id)
+        
         return render_template("edit.html", task=task)
     else:
         task = Task.query.get_or_404(id)
