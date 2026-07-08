@@ -10,7 +10,7 @@
 
         <input type="hidden" name="csrf_token" value="{{csrf_token()}}" >
         
-        <input type="text" name="username" placeholder="Username" required class="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition">
+        <input type="text" name="username" placeholder="Username" autofocus required class="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition">
 
         {% if form.username.errors%}
             {% for error in form.username.errors %}
@@ -19,7 +19,7 @@
                 </div>
             {% endfor %}
         {% endif %}
-        <input type="email" name="email" placeholder="Email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition">
+        <input type="email" name="email" placeholder="Email" autofocus required class="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition">
 
         {% if form.email.errors%}
             {% for error in form.email.errors %}
@@ -33,7 +33,7 @@
                 <p>{{message}}</p>
             </div>
         {% endif %}
-        <input type="password" name="password" placeholder="Mot de passe" required class="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition">
+        <input type="password" name="password" placeholder="Mot de passe" autofocus required class="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none transition">
         
         {% if form.password.errors%}
             {% for error in form.password.errors %}
