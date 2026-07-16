@@ -90,10 +90,6 @@ flask db upgrade
 
 flask run
 
-L'application sera disponible sur :
-
-http://127.0.0.1:5000
-
 📌 Améliorations prévues
 
 - Authentification complète
